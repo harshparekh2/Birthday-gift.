@@ -77,9 +77,14 @@ class UploadedPaperViewSet(viewsets.ModelViewSet):
     serializer_class = UploadedPaperSerializer
 
     def get_permissions(self):
-        if self.action in ['list', 'destroy']:
+        if self.action in ['destroy']:
             return [IsAdminUser()]
         return [permissions.IsAuthenticated()]
+
+    def get_queryset(self):
+        if self.request.user.role == 'admin':
+            return UploadedPaper.objects.all()
+        return UploadedPaper.objects.all()
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)

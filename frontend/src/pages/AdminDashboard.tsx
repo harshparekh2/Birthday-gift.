@@ -147,27 +147,35 @@ const AdminDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50">
-      <div className="bg-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
-            Admin Panel
-          </h1>
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+      {/* Header */}
+      <div className="bg-white shadow-xl">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-4">
+            <div className="text-4xl animate-pulse">💝</div>
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">
+                HPverse Admin
+              </h1>
+              <p className="text-gray-500 text-sm">Made with love for Sakshi 💕</p>
+            </div>
+          </div>
           <button
             onClick={logout}
-            className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+            className="px-8 py-3 bg-gradient-to-r from-red-400 to-pink-500 text-white rounded-2xl font-bold hover:shadow-lg transition-all"
           >
-            Logout
+            Logout 👋
           </button>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex gap-4 mb-8 overflow-x-auto">
+        {/* Tab Navigation */}
+        <div className="flex gap-4 mb-8 overflow-x-auto pb-2">
           {[
             { id: 'dashboard', label: 'Dashboard', icon: '📊' },
             { id: 'users', label: 'Users', icon: '👥' },
-            { id: 'papers', label: 'Question Papers', icon: '📄' },
+            { id: 'papers', label: 'Question Papers', icon: '📚' },
             { id: 'tests', label: 'Test Attempts', icon: '✅' },
             { id: 'logs', label: 'System Logs', icon: '📋' },
             { id: 'settings', label: 'Settings', icon: '⚙️' },
@@ -175,100 +183,118 @@ const AdminDashboard: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-6 py-3 rounded-xl font-semibold whitespace-nowrap transition-all ${
+              className={`px-6 py-4 rounded-2xl font-bold whitespace-nowrap transition-all ${
                 activeTab === tab.id
-                  ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg'
-                  : 'bg-white text-gray-700 hover:bg-gray-100'
+                  ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-xl'
+                  : 'bg-white text-gray-700 hover:bg-gray-100 border-2 border-transparent hover:border-pink-200'
               }`}
             >
-              {tab.icon} {tab.label}
+              <span className="text-xl mr-2">{tab.icon}</span>
+              {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg p-8">
+        <div className="bg-white rounded-3xl shadow-2xl p-8">
+          {/* Loading State */}
           {loading && (
-            <div className="flex justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-pink-500"></div>
+            <div className="flex justify-center py-16">
+              <div className="animate-spin rounded-full h-16 w-16 border-4 border-pink-200 border-t-pink-500"></div>
             </div>
           )}
 
+          {/* Dashboard Tab */}
           {!loading && activeTab === 'dashboard' && dashboardData && (
             <div>
-              <h2 className="text-2xl font-bold mb-8 text-gray-800">Dashboard Overview</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-gradient-to-br from-pink-100 to-pink-200 p-6 rounded-2xl">
-                  <div className="text-3xl font-bold text-pink-600">{dashboardData.total_users}</div>
-                  <div className="text-gray-700">Total Users</div>
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>📊</span> Dashboard Overview
+              </h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div className="bg-gradient-to-br from-pink-100 to-pink-200 p-8 rounded-3xl border-2 border-pink-300">
+                  <div className="text-4xl font-bold text-pink-600 mb-2">{dashboardData.total_users}</div>
+                  <div className="text-gray-700 font-semibold text-lg">Total Users</div>
                 </div>
-                <div className="bg-gradient-to-br from-purple-100 to-purple-200 p-6 rounded-2xl">
-                  <div className="text-3xl font-bold text-purple-600">{dashboardData.total_papers}</div>
-                  <div className="text-gray-700">Uploaded Papers</div>
+                <div className="bg-gradient-to-br from-purple-100 to-purple-200 p-8 rounded-3xl border-2 border-purple-300">
+                  <div className="text-4xl font-bold text-purple-600 mb-2">{dashboardData.total_papers}</div>
+                  <div className="text-gray-700 font-semibold text-lg">Uploaded Papers</div>
                 </div>
-                <div className="bg-gradient-to-br from-blue-100 to-blue-200 p-6 rounded-2xl">
-                  <div className="text-3xl font-bold text-blue-600">{dashboardData.total_questions}</div>
-                  <div className="text-gray-700">Total Questions</div>
+                <div className="bg-gradient-to-br from-blue-100 to-blue-200 p-8 rounded-3xl border-2 border-blue-300">
+                  <div className="text-4xl font-bold text-blue-600 mb-2">{dashboardData.total_questions}</div>
+                  <div className="text-gray-700 font-semibold text-lg">Total Questions</div>
                 </div>
-                <div className="bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-2xl">
-                  <div className="text-3xl font-bold text-green-600">{dashboardData.total_tests}</div>
-                  <div className="text-gray-700">Test Attempts</div>
+                <div className="bg-gradient-to-br from-green-100 to-green-200 p-8 rounded-3xl border-2 border-green-300">
+                  <div className="text-4xl font-bold text-green-600 mb-2">{dashboardData.total_tests}</div>
+                  <div className="text-gray-700 font-semibold text-lg">Test Attempts</div>
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold mb-4 text-gray-800">Recent Activity</h3>
-              <div className="space-y-3">
+              <h3 className="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-3">
+                <span>📋</span> Recent Activity
+              </h3>
+              <div className="space-y-4">
                 {dashboardData.recent_activity.map((log) => (
-                  <div key={log.id} className="p-4 bg-gray-50 rounded-xl">
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-gray-800">{log.log_type.toUpperCase()}</span>
-                      <span className="text-sm text-gray-500">{new Date(log.created_at).toLocaleString()}</span>
+                  <div
+                    key={log.id}
+                    className="p-6 bg-gradient-to-r from-gray-50 to-pink-50 rounded-2xl border-2 border-gray-100 hover:border-pink-200 transition-all"
+                  >
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="px-4 py-2 rounded-full text-sm font-bold bg-pink-100 text-pink-700">
+                        {log.log_type.toUpperCase()}
+                      </span>
+                      <span className="text-sm text-gray-500">
+                        {new Date(log.created_at).toLocaleString()}
+                      </span>
                     </div>
-                    <p className="text-gray-600 mt-1">{log.message}</p>
+                    <p className="text-gray-700 text-lg">{log.message}</p>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
+          {/* Users Tab */}
           {!loading && activeTab === 'users' && (
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">User Management</h2>
-              <div className="overflow-x-auto">
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>👥</span> User Management
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-gray-200">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Username</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Email</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Role</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Actions</th>
+                    <tr className="bg-gradient-to-r from-pink-50 to-purple-50">
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Name</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Username</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Email</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Role</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Status</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {users.map((user) => (
-                      <tr key={user.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-3 px-4">{user.first_name} {user.last_name}</td>
-                        <td className="py-3 px-4">{user.username}</td>
-                        <td className="py-3 px-4">{user.email}</td>
-                        <td className="py-3 px-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      <tr key={user.id} className="border-b border-gray-100 hover:bg-pink-50 transition-colors">
+                        <td className="py-4 px-6 font-medium text-gray-800">{user.first_name} {user.last_name}</td>
+                        <td className="py-4 px-6 text-gray-600">{user.username}</td>
+                        <td className="py-4 px-6 text-gray-600">{user.email}</td>
+                        <td className="py-4 px-6">
+                          <span className={`px-4 py-2 rounded-full text-sm font-bold ${
                             user.role === 'admin' ? 'bg-purple-100 text-purple-700' : 'bg-pink-100 text-pink-700'
                           }`}>
                             {user.role.toUpperCase()}
                           </span>
                         </td>
-                        <td className="py-3 px-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                        <td className="py-4 px-6">
+                          <span className={`px-4 py-2 rounded-full text-sm font-bold ${
                             user.is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                           }`}>
                             {user.is_active ? 'Active' : 'Inactive'}
                           </span>
                         </td>
-                        <td className="py-3 px-4">
+                        <td className="py-4 px-6">
                           <button
                             onClick={() => toggleUserActive(user.id)}
-                            className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors text-sm"
+                            className="px-6 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-xl font-semibold hover:shadow-lg transition-all text-sm"
                           >
                             {user.is_active ? 'Deactivate' : 'Activate'}
                           </button>
@@ -281,26 +307,29 @@ const AdminDashboard: React.FC = () => {
             </div>
           )}
 
+          {/* Papers Tab */}
           {!loading && activeTab === 'papers' && (
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">Question Papers</h2>
-              <div className="overflow-x-auto">
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>📚</span> Question Papers
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-gray-200">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Upload Date</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Actions</th>
+                    <tr className="bg-gradient-to-r from-pink-50 to-purple-50">
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Name</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Upload Date</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Status</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {papers.map((paper) => (
-                      <tr key={paper.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-3 px-4">{paper.name}</td>
-                        <td className="py-3 px-4">{new Date(paper.uploaded_at).toLocaleDateString()}</td>
-                        <td className="py-3 px-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      <tr key={paper.id} className="border-b border-gray-100 hover:bg-pink-50 transition-colors">
+                        <td className="py-4 px-6 font-medium text-gray-800">{paper.name}</td>
+                        <td className="py-4 px-6 text-gray-600">{new Date(paper.uploaded_at).toLocaleDateString()}</td>
+                        <td className="py-4 px-6">
+                          <span className={`px-4 py-2 rounded-full text-sm font-bold ${
                             paper.parsing_status === 'completed' ? 'bg-green-100 text-green-700' :
                             paper.parsing_status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
                             'bg-red-100 text-red-700'
@@ -308,10 +337,10 @@ const AdminDashboard: React.FC = () => {
                             {paper.parsing_status.toUpperCase()}
                           </span>
                         </td>
-                        <td className="py-3 px-4">
+                        <td className="py-4 px-6">
                           <button
                             onClick={() => deletePaper(paper.id)}
-                            className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
+                            className="px-6 py-2 bg-gradient-to-r from-red-400 to-pink-500 text-white rounded-xl font-semibold hover:shadow-lg transition-all text-sm"
                           >
                             Delete
                           </button>
@@ -324,27 +353,30 @@ const AdminDashboard: React.FC = () => {
             </div>
           )}
 
+          {/* Tests Tab */}
           {!loading && activeTab === 'tests' && (
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">Test Attempts</h2>
-              <div className="overflow-x-auto">
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>✅</span> Test Attempts
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-gray-200">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">User</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Paper</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Score</th>
-                      <th className="text-left py-3 px-4 font-semibold text-gray-700">Percentage</th>
+                    <tr className="bg-gradient-to-r from-pink-50 to-purple-50">
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">User</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Paper</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Score</th>
+                      <th className="text-left py-4 px-6 font-bold text-gray-700">Percentage</th>
                     </tr>
                   </thead>
                   <tbody>
                     {testAttempts.map((attempt) => (
-                      <tr key={attempt.id} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-3 px-4">{attempt.user.first_name} {attempt.user.last_name}</td>
-                        <td className="py-3 px-4">{attempt.uploaded_paper.name}</td>
-                        <td className="py-3 px-4">{attempt.score}</td>
-                        <td className="py-3 px-4">
-                          <span className={`font-semibold ${
+                      <tr key={attempt.id} className="border-b border-gray-100 hover:bg-pink-50 transition-colors">
+                        <td className="py-4 px-6 font-medium text-gray-800">{attempt.user.first_name} {attempt.user.last_name}</td>
+                        <td className="py-4 px-6 text-gray-600">{attempt.uploaded_paper.name}</td>
+                        <td className="py-4 px-6 text-gray-800">{attempt.score}</td>
+                        <td className="py-4 px-6">
+                          <span className={`font-bold text-lg ${
                             attempt.percentage >= 75 ? 'text-green-600' :
                             attempt.percentage >= 50 ? 'text-yellow-600' : 'text-red-600'
                           }`}>
@@ -359,14 +391,20 @@ const AdminDashboard: React.FC = () => {
             </div>
           )}
 
+          {/* Logs Tab */}
           {!loading && activeTab === 'logs' && (
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">System Logs</h2>
-              <div className="space-y-3">
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>📋</span> System Logs
+              </h2>
+              <div className="space-y-4">
                 {logs.map((log) => (
-                  <div key={log.id} className="p-4 bg-gray-50 rounded-xl">
-                    <div className="flex justify-between">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  <div
+                    key={log.id}
+                    className="p-6 bg-gradient-to-r from-gray-50 to-purple-50 rounded-2xl border-2 border-gray-100 hover:border-purple-200 transition-all"
+                  >
+                    <div className="flex justify-between items-center mb-3">
+                      <span className={`px-4 py-2 rounded-full text-sm font-bold ${
                         log.log_type === 'error' ? 'bg-red-100 text-red-700' :
                         log.log_type === 'login' ? 'bg-blue-100 text-blue-700' :
                         log.log_type === 'upload' ? 'bg-green-100 text-green-700' :
@@ -374,19 +412,26 @@ const AdminDashboard: React.FC = () => {
                       }`}>
                         {log.log_type.toUpperCase()}
                       </span>
-                      <span className="text-sm text-gray-500">{new Date(log.created_at).toLocaleString()}</span>
+                      <span className="text-sm text-gray-500">
+                        {new Date(log.created_at).toLocaleString()}
+                      </span>
                     </div>
-                    <p className="text-gray-600 mt-2">{log.message}</p>
+                    <p className="text-gray-700 text-lg">{log.message}</p>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
+          {/* Settings Tab */}
           {activeTab === 'settings' && (
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">Settings</h2>
-              <p className="text-gray-600">Settings page coming soon...</p>
+              <h2 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-3">
+                <span>⚙️</span> Settings
+              </h2>
+              <div className="bg-gradient-to-r from-pink-50 to-purple-50 p-8 rounded-2xl border-2 border-pink-100">
+                <p className="text-gray-700 text-lg">Settings page coming soon! ✨</p>
+              </div>
             </div>
           )}
         </div>
