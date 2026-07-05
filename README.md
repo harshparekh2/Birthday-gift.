@@ -61,31 +61,38 @@ Why this combination? 🚀
 
 ## Deployment Steps
 
+### Important Note: Use ONE Repository!
+You don't need separate repos! Just push your entire project to GitHub!
+Then, for each deployment:
+- For Backend on Render: set Root Directory to `backend`
+- For Frontend on Vercel: set Root Directory to `frontend`
+
 ### Step 1: Deploy Backend to Render
 1. Create a [Render.com](https://render.com) account
 2. Create a new **Web Service**
-3. Connect your GitHub repo
+3. Connect your GitHub repo with the whole project
 4. Set:
    - **Root Directory**: `backend`
    - **Runtime**: Python
    - **Build Command**: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
    - **Start Command**: `gunicorn config.wsgi`
 5. Add environment variables in Render dashboard:
-   - `DJANGO_SECRET_KEY` (generate a secure one)
+   - `DJANGO_SECRET_KEY` (generate a secure one, use Render's "Generate" button!)
    - `DJANGO_DEBUG`: `False`
    - `DJANGO_ALLOWED_HOSTS`: `.onrender.com`
-   - `DJANGO_CORS_ALLOWED_ORIGINS`: `https://your-vercel-app.vercel.app`
+   - `DJANGO_CORS_ALLOWED_ORIGINS`: `https://your-vercel-app.vercel.app` (you'll update this after frontend is deployed!)
 
 ### Step 2: Deploy Frontend to Vercel
 1. Create a [Vercel](https://vercel.com) account
-2. Import your GitHub repo
+2. Import your GitHub repo (the same one!)
 3. Set **Root Directory**: `frontend`
 4. In Vercel dashboard, add environment variable:
-   - `VITE_API_URL`: `https://your-render-backend-url.onrender.com`
+   - `VITE_API_URL`: `https://your-render-backend-url.onrender.com` (get this after backend deploy!)
 5. Deploy!
 
-### Step 3: Test it!
-Open your Vercel frontend URL, and you should see HPverse! 🎉
+### Step 3: Update CORS on Render!
+Once your frontend is live, go back to Render → Environment Variables and update `DJANGO_CORS_ALLOWED_ORIGINS` to include your new Vercel URL!
+
 
 ## Alternative Deployments
 
