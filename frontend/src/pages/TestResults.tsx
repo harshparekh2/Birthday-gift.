@@ -34,7 +34,7 @@ interface TestAttempt {
 }
 
 const TestResults: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const { attemptId } = useParams<{ attemptId: string }>();
   const [attempt, setAttempt] = useState<TestAttempt | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);

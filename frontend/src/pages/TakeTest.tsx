@@ -14,12 +14,8 @@ interface Question {
   correct_answer: string;
 }
 
-interface TestAttempt {
-  id: number;
-}
-
 const TakeTest: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const { paperId } = useParams<{ paperId: string }>();
   const navigate = useNavigate();
 
